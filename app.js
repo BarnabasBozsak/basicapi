@@ -63,6 +63,24 @@ app.post("/books", (req, res) => {
   books.push(book)
   res.json(book)
 });
+app.get("/books/:id", (req, res) => {
+  const ID = +req.params.id;
+  const { title, } = req.body
+  const book = books.find((b) => b.id === ID);
+  if(!title)
+  {
+    return res.status(400).json({message: "Title is required"})
+  }
+  if (!book) {
+  const ID = +req.params.id;
+  const book = books.find((b) => b.id === ID);
+  books.push(book)
+    return res.status(201).json(book);
+  }
+  books.splice(books.indexOf(book),1)
+  res.json({message:"Delete success"})
+}
+)
 app.listen(PORT, () => {
   console.log(`Fut a szerver a porton: ${PORT}`);
 });
