@@ -5,3 +5,14 @@ GET http://localhost:3000 HTTP/1.1
 GET http://localhost:3000/books HTTP/1.1
 
 ###
+GET  http://localhost:3000/books/2  HTTP/1.1
+
+###
+POST http://localhost:3000/books/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "title":"Game of Thrones",
+    "id":100,
+    "author":"George R. R. Martin"
+}
